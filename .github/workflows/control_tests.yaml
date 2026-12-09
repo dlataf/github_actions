@@ -1,33 +1,37 @@
+#Dans la première étape, nous avons le mot-clé uses qui fait appel à un workflow réutilisable déjà existant sur GitHub.
+#Ensuite, nous installons Python sur l'instance avec un autre workflow qui existe déjà, et nous spécifions la version de Python avec le mot-clé with.
+#Avec le mot clé run, il suffit de lancer cette commande dans le shell Ubuntu sur l'instance. Pour utiliser flake8, vous devez utiliser un workflow déjà existant sur le marketplace github.
+
 name: Pytest & flake8 control Push
+
 on: push
+
 jobs:
   qa:
     name: Check tests
     runs-on: ubuntu-24.04
 
-#Dans la première étape, nous avons le mot-clé uses qui fait appel à un workflow réutilisable déjà existant sur GitHub.
-#Ensuite, nous installons Python sur l'instance avec un autre workflow qui existe déjà, et nous spécifions la version de Python avec le mot-clé with.
-steps:
-  - name: Checkout on master
-    uses: actions/checkout@v3
+    # Installation et configuration de Python
+    steps:
+      - name: Checkout on master
+        uses: actions/checkout@v3
 
-  - name: Set up Python
-    uses: actions/setup-python@master
-    with:
-      python-version: "3.x"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
 
-#Dans les étapes suivantes, nous allons installer deux paquets et exécuter pytest et flake8
-- name: Install pytest and flake8
-  run: |
-    pip install pytest
-    pip install flake8
+      # Installation des outils
+      - name: Install pytest and flake8
+        run: |
+          pip install pytest
+          pip install flake8
 
-- name: Run tests
-  run: |
-    pytest
+      # Exécution des tests
+      - name: Run tests
+        run: pytest
 
-- name: Run flake8
-  uses: py-actions/flake8@v2
-
-#Avec le mot clé run, il suffit de lancer cette commande dans le shell Ubuntu sur l'instance. Pour utiliser flake8, vous devez utiliser un workflow déjà existant sur le marketplace github.
+      # Vérification du code avec flake8
+      - name: Run flake8
+        uses: py-actions/flake8@v2
 
