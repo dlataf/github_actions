@@ -27,6 +27,12 @@ jobs:
           pip install pytest
           pip install flake8
 
+      - name: Vérifier les fichiers
+        run: |
+          pwd
+          ls -la
+          cat file_test.py
+
       # Exécution des tests
       - name: Run tests
         run: pytest
